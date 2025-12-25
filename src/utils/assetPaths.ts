@@ -1,6 +1,9 @@
 // Utilitário para gerenciar caminhos de assets em diferentes ambientes
-const isDevelopment = import.meta.env.DEV;
-const basePath = isDevelopment ? '' : '/corra_contra_o_tempo_v2';
+// Como DEV está forçado como true, usar BASE_URL para detectar ambiente
+const isProduction = import.meta.env.BASE_URL !== '/';
+// Se for domínio personalizado, não usar o prefixo /corra_contra_o_tempo_v2/
+const isCustomDomain = typeof window !== 'undefined' && !window.location.hostname.includes('github.io');
+const basePath = isProduction && !isCustomDomain ? '/corra_contra_o_tempo_v2' : '';
 
 /**
  * Gera o caminho correto para assets baseado no ambiente
@@ -11,8 +14,8 @@ export function getAssetPath(path: string): string {
   // Remove barra inicial se presente
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
   
-  // Em desenvolvimento, usa caminho direto
-  if (isDevelopment) {
+  // Em desenvolvimento (BASE_URL = '/'), usa caminho direto
+  if (!isProduction) {
     return `/${cleanPath}`;
   }
   
@@ -26,9 +29,8 @@ export function getAssetPath(path: string): string {
  * @returns Caminho completo para a imagem
  */
 export function getImagePath(imageName: string): string {
-  // Codifica o nome do arquivo para URL (converte espaços em %20)
-  const encodedImageName = encodeURIComponent(imageName);
-  return getAssetPath(`assets/img/${encodedImageName}`);
+  // NÃO codifica o nome do arquivo - deixa como está
+  return getAssetPath(`assets/img/${imageName}`);
 }
 
 /**
@@ -51,17 +53,17 @@ export function getFaviconPath(): string {
  * Caminhos para tabuleiros
  */
 export const getBoardPath = {
-  kids: () => getImagePath('Tabuleiro kids.png'),
-  adult: () => getImagePath('tabuleiro adulto.png'),
-  simple: () => getImagePath('tabuleiro simple.png'),
+  kids: () => getImagePath('tabuleiro-kids.png'),
+  adult: () => getImagePath('tabuleiro-adulto.png'),
+  simple: () => getImagePath('tabuleiro-simple.png'),
 };
 
 /**
  * Caminhos para caixas do jogo
  */
 export const getBoxPath = {
-  kids: () => getImagePath('kids box.png'),
-  adult: () => getImagePath('adulto box.png'),
+  kids: () => getImagePath('kids-box.png'),
+  adult: () => getImagePath('adulto-box.png'),
 };
 
 /**

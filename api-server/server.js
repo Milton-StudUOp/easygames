@@ -52,8 +52,8 @@ app.post('/api/test', async (req, res) => {
 
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
+  res.json({
+    status: 'OK',
     timestamp: new Date().toISOString(),
     env: {
       hasApiKey: !!process.env.OPENAI_API_KEY,
@@ -63,9 +63,9 @@ app.get('/health', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 API Server rodando em http://localhost:${PORT}`);
-  console.log(`🔑 API Key configurada: ${process.env.OPENAI_API_KEY ? 'SIM' : 'NÃO'}`);
-  console.log(`📡 Endpoints disponíveis:`);
+  console.log(`   API Server rodando em http://localhost:${PORT}`);
+  console.log(`   API Key configurada: ${process.env.OPENAI_API_KEY ? 'SIM' : 'NÃO'}`);
+  console.log(`   Endpoints disponíveis:`);
   console.log(`   - POST http://localhost:${PORT}/api/chat`);
   console.log(`   - GET/POST http://localhost:${PORT}/api/test`);
   console.log(`   - GET http://localhost:${PORT}/health`);

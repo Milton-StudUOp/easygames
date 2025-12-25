@@ -10,8 +10,15 @@ export default defineConfig(({ command, mode }) => {
   console.log('🔍 Original Mode:', mode, '→ Forced Mode:', forceDevMode)
   console.log('🔍 VITE_OPENROUTER_API_KEY loaded:', env.VITE_OPENROUTER_API_KEY ? 'YES' : 'NO')
   
+  // Detectar se é domínio personalizado através de variável de ambiente
+  const isCustomDomain = process.env.CUSTOM_DOMAIN === 'true';
+  const basePath = command === 'serve' ? '/' : (isCustomDomain ? '/' : '/corra_contra_o_tempo_v2/');
+  
+  console.log('🔍 Custom Domain:', isCustomDomain, '→ Base Path:', basePath);
+  
   return {
-    base: command === 'serve' ? '/' : '/corra_contra_o_tempo_v2/',
+    base: basePath,
+    publicDir: 'public',
     server: {
       host: '0.0.0.0',
       port: Number(process.env.PORT) || 5173,

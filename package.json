@@ -21,7 +21,9 @@
     "prepare": "husky install",
     "predeploy": "npm run build-with-env",
     "build-with-env": "cross-env NODE_ENV=production npm run build",
-    "deploy": "gh-pages -d dist"
+    "build-custom-domain": "cross-env NODE_ENV=production CUSTOM_DOMAIN=true npm run build",
+    "deploy": "gh-pages -d dist",
+    "deploy-custom-domain": "npm run build-custom-domain && gh-pages -d dist"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
